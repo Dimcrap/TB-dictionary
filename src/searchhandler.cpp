@@ -17,6 +17,22 @@ void SearchHandler::find_def(){
 	//bejrp
 };
 
+void SearchHandler::test_nlo(){
+
+    json tstjsonobject = {{ "name" , "john"} ,{ "lastname" , "doe" } ,{ "age" , 32 }};
+
+    std::cout<< tstjsonobject["name"].get<std::string>()<< '\n';
+    std::cout<< tstjsonobject["lastname"].get<std::string>() <<std::endl;
+    std::cout<< tstjsonobject["age"].get<int>()<<std::endl;
+    //std::cout<<tstjsonobject.dump(2) ;
+
+}
+
+void SearchHandler::extractanswers(  json * objptr , int count)
+{
+
+}
+
 
 
 
