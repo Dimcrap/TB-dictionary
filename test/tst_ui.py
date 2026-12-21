@@ -1,9 +1,7 @@
 from textual.app import App
-from textual.widgets import Static, Label
+from textual.widgets import Static, Label,Button,Input,OptionList
+from textual.widgets.option_list import Option
 
-class HelloTextualApp(App):
-	def compose(self):
-		yield Static("Hello, Textual!")
 
 class StaticAndLabelApp(App):
 	def compose(self):
@@ -15,6 +13,24 @@ class StaticAndLabelApp(App):
 			"I am a [yellow italic]Label[/yellow italic] widget!",
 		)
 		yield self.label
+		yield Button("Click me")
+		yield Button("Primary!", variant="primary")
+		yield Button.success("Success!")
+		yield Button.error("Error!")
+		#optionlist
+		yield OptionList(
+			Option("first", id="f"),
+			Option("second" , id="s"),
+			None)
+
+		#input
+		yield Input(placeholder="Type your text here")
+		yield Input(placeholder="Password",password=True)
+		yield Input(
+			placeholder="Type a number here",
+			type="number",
+			tooltip="Digits only please!",
+			)
 	
 	def on_mount(self):
 		#static styling
@@ -28,6 +44,8 @@ class StaticAndLabelApp(App):
 		self.label.styles.border = ("double","red")
 		self.label.styles.padding = 1, 1
 		self.label.styles.margin = 2, 4
+
+
 
 if __name__ == "__main__":
 	#app = HelloTextualApp()
