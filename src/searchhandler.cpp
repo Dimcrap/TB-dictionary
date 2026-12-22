@@ -3,7 +3,7 @@
 
 
 SearchHandler::SearchHandler(){
-    maindict = read_json_file( MainDictFilePath ) ;
+    maindict = std::make_unique<json> (read_json_file( MainDictFilePath )) ;
 };
 
 
@@ -19,14 +19,15 @@ json SearchHandler::read_json_file( const std::string & path ){
 };
 
 
-void SearchHandler::find_def(){
-	//bejrp
+void SearchHandler::find_def( char * word ){
+	std::cout<< maindict->find("Bake").value()[0] << std::endl ;
+
 };
 
 
 void SearchHandler::test_nlo(){
 
-    json tstjsonobject = {{ "name" , "john"} ,{ "lastname" , "doe" } ,{ "age" , 32 }};
+    json tstjsonobject = { { "name" , "john"} ,{ "lastname" , "doe" } ,{ "age" , 32 } };
 
     std::cout<< tstjsonobject["name"].get<std::string>()<< '\n' ;
     std::cout<< tstjsonobject["lastname"].get<std::string>() << std::endl ;

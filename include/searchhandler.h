@@ -3,9 +3,11 @@
 #include <nlohmann/json.hpp>
 #include <string>
 #include <iostream>
+#include <memory>
 
 
-#define MainDictFilePath "../english.json"
+
+#define MainDictFilePath "/home/mamadreza/programming/projects/Tbasedictionary/english.json"
 
 
 using json = nlohmann::json ;
@@ -13,15 +15,15 @@ using json = nlohmann::json ;
 
 class SearchHandler{
 
-        json answBuffer;
-        json maindict;
+        json answBuffer ;
+        std::unique_ptr<json> maindict;
 
     public:
         SearchHandler();
 
         json read_json_file( const std::string& path );
         void test_nlo();
-        void find_def();
+        void find_def( char * word );
         void extractanswers( json * objptr , int count = 1 );
 };
 
