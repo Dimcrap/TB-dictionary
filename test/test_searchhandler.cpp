@@ -26,7 +26,7 @@ int main()
 
 	//std::cout<<"result:"<<jsonptr->find("Bake").value()[2]<<std::endl;
 
-	char  word  [32]= "bake" ;
+	char  word [32] = "bake" ;
 	shandler.find_def( word );
 	/*
 	for ( auto & i : output )
