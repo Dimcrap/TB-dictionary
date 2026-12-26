@@ -20,9 +20,12 @@ json SearchHandler::read_json_file( const std::string & path ){
 
 
 const char * SearchHandler::find_def( const char * word ){
+
     std::string result { maindict->find("Bake").value()[0] } ;
+
     const char * ch = result.c_str() ;
 	//std::cout<< maindict->find("Bake").value()[0] << std::endl ;
+
     return ch ;
 };
 
