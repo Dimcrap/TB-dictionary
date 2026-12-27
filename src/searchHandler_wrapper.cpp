@@ -12,4 +12,5 @@ extern "C"
     const char * searchFor_word( SearchHandler * handler , const char * word )
     {
         return handler->find_def( word ); };
+    void freestr(char * ptr){ free(ptr) ; };
 }
