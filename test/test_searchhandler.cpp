@@ -14,7 +14,7 @@ int main()
 	const char * word2 = "Make" ;
 	const char * result = searchFor_word(&shandler,word2);
 
-	std::cout<<"result: "<< result <<std::endl;
+	std::cout<<"result: "<< result << std::endl;
 	std::cout<<"direct call"<< shandler.find_def(word2);
 
 	/*
