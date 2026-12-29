@@ -8,14 +8,17 @@ std::unique_ptr<json> jsonptr;
 int main()
 {
 	SearchHandler shandler;
+	SearchHandler * shandlerptr =  &shandler ;
 
-	const char  word [32] = "bake" ;
+	const char word [32] = "bake" ;
 	//shandler.find_def( word );
 	const char * word2 = "Make" ;
-	const char * result = searchFor_word(&shandler,word2);
+	const char * result = searchFor_word( shandlerptr , word2 );
 
-	std::cout<<"result: "<< result << std::endl;
-	std::cout<<"direct call"<< shandler.find_def(word2);
+	std::cout<<"result: "<< result << std::endl ;
+	std::cout<<"direct call"<< shandler.find_def(word2) ;
+
+	freestr(result) ;
 
 	/*
 	for ( auto & i : output )

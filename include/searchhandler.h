@@ -16,14 +16,18 @@ using json = nlohmann::json ;
 class SearchHandler{
 
         json answBuffer ;
-        std::unique_ptr<json> maindict;
+        std::unique_ptr< json > maindict ;
+        json main_jsonfile;
 
     public:
-        SearchHandler();
+        SearchHandler() ;
+        ~SearchHandler() ;
 
         json read_json_file( const std::string& path ) ;
         void test_nlo() ;
         const char * find_def( const char * word ) ;
         void extractanswers( json * objptr , int count = 1 ) ;
+
+        std::string readData();
 };
 
